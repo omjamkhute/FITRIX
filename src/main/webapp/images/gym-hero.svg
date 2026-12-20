@@ -1,0 +1,158 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1600" height="1000" viewBox="0 0 1600 1000"
+     role="img" aria-labelledby="title description">
+  <title id="title">Modern dark gym interior</title>
+  <desc id="description">A modern strength gym with a weight rack, bench, and lime accent lighting.</desc>
+
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1">
+      <stop offset="0" stop-color="#202923"/>
+      <stop offset="1" stop-color="#101512"/>
+    </linearGradient>
+
+    <linearGradient id="floor" x2="0" y2="1">
+      <stop offset="0" stop-color="#252d27"/>
+      <stop offset="1" stop-color="#101411"/>
+    </linearGradient>
+
+    <linearGradient id="limeLight" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8ff83"/>
+      <stop offset="1" stop-color="#8cce31"/>
+    </linearGradient>
+
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#a9ef42" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#a9ef42" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="metal" x2="1" y2="0">
+      <stop offset="0" stop-color="#252c28"/>
+      <stop offset=".45" stop-color="#89918b"/>
+      <stop offset=".55" stop-color="#3c443e"/>
+      <stop offset="1" stop-color="#171c19"/>
+    </linearGradient>
+
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <!-- Room -->
+  <rect width="1600" height="1000" fill="#0b0e0d"/>
+  <rect width="1600" height="720" fill="url(#wall)"/>
+  <ellipse cx="1110" cy="410" rx="480" ry="370" fill="url(#glow)"/>
+
+  <!-- Wall panels -->
+  <g stroke="#ffffff" stroke-opacity=".045" stroke-width="3">
+    <path d="M170 0v715"/>
+    <path d="M430 0v715"/>
+    <path d="M690 0v715"/>
+    <path d="M950 0v715"/>
+    <path d="M1210 0v715"/>
+    <path d="M1470 0v715"/>
+    <path d="M0 180h1600"/>
+    <path d="M0 465h1600"/>
+  </g>
+
+  <!-- Accent wall light -->
+  <path d="M90 120h330" stroke="url(#limeLight)" stroke-width="8"
+        stroke-linecap="round" opacity=".9"/>
+  <path d="M90 120h330" stroke="#b8f34a" stroke-width="30"
+        stroke-linecap="round" opacity=".15" filter="url(#softShadow)"/>
+
+  <!-- Floor -->
+  <path d="M0 680 1600 640v360H0z" fill="url(#floor)"/>
+  <path d="M0 738 1600 700" stroke="#ffffff" stroke-opacity=".07" stroke-width="3"/>
+  <g stroke="#ffffff" stroke-opacity=".045" stroke-width="2">
+    <path d="m220 1000 360-310"/>
+    <path d="m680 1000 220-310"/>
+    <path d="m1140 1000 80-310"/>
+  </g>
+
+  <!-- Soft equipment shadows -->
+  <ellipse cx="1080" cy="825" rx="380" ry="58" fill="#000" opacity=".48"
+           filter="url(#softShadow)"/>
+  <ellipse cx="500" cy="850" rx="210" ry="42" fill="#000" opacity=".4"
+           filter="url(#softShadow)"/>
+
+  <!-- Squat rack -->
+  <g>
+    <!-- Main uprights -->
+    <path d="M1005 210h38v540h-38z" fill="url(#metal)"/>
+    <path d="M1380 210h38v540h-38z" fill="url(#metal)"/>
+    <path d="M1014 225h7v500h-7z" fill="#d5ddd6" opacity=".22"/>
+    <path d="M1389 225h7v500h-7z" fill="#d5ddd6" opacity=".2"/>
+
+    <!-- Top bar and cross supports -->
+    <path d="M1000 205h427v30h-427z" fill="#343c36"/>
+    <path d="M1000 205h427v6h-427z" fill="#aeb8af" opacity=".45"/>
+    <path d="M1005 320h413v17h-413z" fill="#49514b"/>
+    <path d="M1005 470h413v17h-413z" fill="#49514b"/>
+
+    <!-- Rack holes -->
+    <g fill="#111613" opacity=".8">
+      <circle cx="1024" cy="370" r="5"/><circle cx="1024" cy="405" r="5"/>
+      <circle cx="1024" cy="440" r="5"/><circle cx="1024" cy="515" r="5"/>
+      <circle cx="1024" cy="550" r="5"/><circle cx="1024" cy="585" r="5"/>
+      <circle cx="1024" cy="620" r="5"/><circle cx="1024" cy="655" r="5"/>
+      <circle cx="1399" cy="370" r="5"/><circle cx="1399" cy="405" r="5"/>
+      <circle cx="1399" cy="440" r="5"/><circle cx="1399" cy="515" r="5"/>
+      <circle cx="1399" cy="550" r="5"/><circle cx="1399" cy="585" r="5"/>
+      <circle cx="1399" cy="620" r="5"/><circle cx="1399" cy="655" r="5"/>
+    </g>
+
+    <!-- Barbell -->
+    <rect x="900" y="390" width="550" height="20" rx="10" fill="url(#metal)"/>
+    <rect x="925" y="380" width="18" height="40" rx="5" fill="#a6afa8"/>
+    <rect x="1410" y="380" width="18" height="40" rx="5" fill="#a6afa8"/>
+
+    <!-- Weight plates -->
+    <g>
+      <path d="M865 330h36v140h-36z" rx="12" fill="#141916"
+            stroke="#626b63" stroke-width="5"/>
+      <path d="M832 348h29v104h-29z" fill="#252d27"
+            stroke="#626b63" stroke-width="4"/>
+      <path d="M1450 330h36v140h-36z" fill="#141916"
+            stroke="#626b63" stroke-width="5"/>
+      <path d="M1490 348h29v104h-29z" fill="#252d27"
+            stroke="#626b63" stroke-width="4"/>
+      <path d="M877 365v70M1462 365v70" stroke="#b8f34a"
+            stroke-opacity=".7" stroke-width="5"/>
+    </g>
+
+    <!-- Rack feet -->
+    <path d="M975 735h105v28H975z" fill="#343c36"/>
+    <path d="M1350 735h105v28h-105z" fill="#343c36"/>
+  </g>
+
+  <!-- Workout bench -->
+  <g transform="rotate(-7 650 710)">
+    <rect x="400" y="630" width="470" height="74" rx="22" fill="#202722"/>
+    <rect x="415" y="640" width="440" height="18" rx="9"
+          fill="#525b53" opacity=".7"/>
+    <path d="M475 694h28l-35 130h-32z" fill="#49524b"/>
+    <path d="M775 694h28l36 130h-32z" fill="#49524b"/>
+    <path d="M430 820h82v18h-82z" fill="#252c27"/>
+    <path d="M780 820h82v18h-82z" fill="#252c27"/>
+    <path d="M420 665h430" stroke="#b8f34a" stroke-opacity=".55"
+          stroke-width="5"/>
+  </g>
+
+  <!-- Dumbbell in foreground -->
+  <g transform="translate(210 785) rotate(-8)">
+    <rect x="0" y="28" width="250" height="22" rx="11" fill="url(#metal)"/>
+    <rect x="18" y="0" width="42" height="78" rx="10" fill="#171d19"
+          stroke="#687168" stroke-width="4"/>
+    <rect x="190" y="0" width="42" height="78" rx="10" fill="#171d19"
+          stroke="#687168" stroke-width="4"/>
+    <path d="M31 14v50M203 14v50" stroke="#b8f34a"
+          stroke-opacity=".65" stroke-width="4"/>
+  </g>
+
+  <!-- Small floor lights -->
+  <circle cx="150" cy="690" r="5" fill="#b8f34a"/>
+  <circle cx="150" cy="690" r="22" fill="#b8f34a" opacity=".12"/>
+  <circle cx="1510" cy="675" r="5" fill="#b8f34a"/>
+  <circle cx="1510" cy="675" r="22" fill="#b8f34a" opacity=".12"/>
+</svg>

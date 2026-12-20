@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | FITRIX Gym Management</title>
+
+    <link rel="stylesheet" href="css/contact.css">
+    <script src="https://kit.fontawesome.com/e0f049f026.js"
+            crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+            <a class="brand" href="Home.html">
+                <i class="fa-solid fa-dumbbell"></i>
+                <span>FITRIX</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="Home.html">Home</a>
+                <a href="About.html">About Us</a>
+                <a class="current-page" href="Contact.html">Contact</a>
+                <a class="nav-login" href="AdminLogin.jsp">
+                    <i class="fa-solid fa-user-lock"></i>
+                    Admin Login
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="contact-section">
+            <div class="contact-intro">
+                <p class="eyebrow">
+                    <i class="fa-solid fa-bolt"></i>
+                    GET IN TOUCH
+                </p>
+
+                <h1>How can we <span>help you?</span></h1>
+
+                <p class="intro-description">
+                    Have a question about FITRIX? Send us a message using
+                    the form, and we’ll get back to you.
+                </p>
+
+                <div class="contact-note">
+                    <div class="note-icon">
+                        <i class="fa-solid fa-message"></i>
+                    </div>
+                    <div>
+                        <h2>We’re here to help</h2>
+                        <p>Fill out the form and include any details that will help us understand your query.</p>
+                    </div>
+                </div>
+            </div>
+
+            <form class="contact-form" action="#" method="post">
+                <div class="form-heading">
+                    <p class="eyebrow">CONTACT FORM</p>
+                    <h2>Send us a message</h2>
+                    <p>All fields are required.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your name"
+                        autocomplete="name"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="mobile">Mobile No.</label>
+                    <input
+                        type="tel"
+                        id="mobile"
+                        name="mobile"
+                        placeholder="Enter your mobile number"
+                        autocomplete="tel"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="query">Query</label>
+                    <textarea
+                        id="query"
+                        name="query"
+                        rows="5"
+                        placeholder="How can we help you?"
+                        required></textarea>
+                </div>
+
+                <button class="button button-primary" type="submit">
+                    Send Message
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a class="footer-brand" href="Home.html">FITRIX</a>
+        <p>Gym management made simpler.</p>
+        <p class="credit">Developed by <strong>Om U Jamkhute</strong></p>
+        <p class="copyright">&copy; 2025 FITRIX. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
+
