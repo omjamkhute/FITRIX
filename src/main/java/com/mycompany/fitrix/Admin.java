@@ -9,6 +9,7 @@ package com.mycompany.fitrix;
  * @author Asus
  */
 public class Admin {
+    public int id;
     public String username;
     public String mobile;
     public String email;
@@ -16,6 +17,14 @@ public class Admin {
     
     public Admin(){
         
+    }
+    // id
+     public void setid(int id) {
+        this.id = id;
+    }
+
+    public int getid() {
+        return id;
     }
     // 1 username --------------------------
     public void setusername(String username) {
