@@ -84,7 +84,7 @@
 
             <!-- Login Form ------------------------------------------->
             <form class="login-form"
-                  action="adminlogincontroller"
+                  action="AdminLoginServlet"
                   method="post">
 
                 <div class="form-heading">

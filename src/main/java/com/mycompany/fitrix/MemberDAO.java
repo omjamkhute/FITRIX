@@ -17,12 +17,19 @@ import java.util.List;
 public class MemberDAO {
 
     public boolean saveMember(Member m) {
+
         boolean status = false;
+
         try {
             Connection con = DBConnection.getConnection();
+
             PreparedStatement ps = con.prepareStatement(
-                    "insert into member(member_name, member_mob, member_gender, startdate, expdate, pay, pay_mode)values(?, ?, ?, ?, ?, ?, ?)");
-//                    
+                    "INSERT INTO member(member_name, member_mob, member_gender, startdate, expdate, pay, pay_mode, id, username ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
+            );
+
+//            "INSERT INTO lostitem(id, itemname, itemtype, description, lostloc, lostdate, contactnumber, file) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+//            );
+//            
             ps.setString(1, m.getmember_name());
             ps.setString(2, m.getmember_mob());
             ps.setString(3, m.getmember_gender());
@@ -30,60 +37,85 @@ public class MemberDAO {
             ps.setString(5, m.getexpdate());
             ps.setString(6, m.getpay());
             ps.setString(7, m.getpay_mode());
+            ps.setInt(8, m.getid());
+            ps.setString(9, m.getusername());
 
             int i = ps.executeUpdate();
+
             if (i > 0) {
                 status = true;
             }
+
+            ps.close();
+            con.close();
+
         } catch (Exception e) {
             e.printStackTrace();
         }
 
         return status;
-
     }
-    // delete member
-    public boolean deleteMember(int member_id) {
-        boolean status = false;
 
-        try {
-            Connection con = DBConnection.getConnection();
-            PreparedStatement ps = con.prepareStatement("delete from member where member_id=?");
-            ps.setInt(1, member_id);
-            int i = ps.executeUpdate();
-            if (i > 0) {
-                status = true;
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return status;
-    }
-    // get  all member 
-     public List<Member> getAllMember() {
+    // get member by admin id
+    public List<Member> getMemberByAdminId(int id) {
         List<Member> list = new ArrayList<>();
+
         try {
             Connection con = DBConnection.getConnection();
-            PreparedStatement ps = con.prepareStatement("select * from member");
+            PreparedStatement ps = con.prepareStatement("select * from member where id=?");
+            ps.setInt(1, id);
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
-                Member m = new Member();
-                m.setmember_id(rs.getInt("member_id"));
-                
-                m.setmember_name(rs.getString("member_name"));
-                m.setmember_mob(rs.getString("member_mob"));
-                m.setmember_gender(rs.getString("member_gender"));
-                m.setstartdate(rs.getString("startdate"));
-                m.setexpdate(rs.getString("expdate"));
-                m.setpay(rs.getString("pay"));
-                m.setpay_mode(rs.getString("pay_mode"));
-                               
-                list.add(m);
+                Member member = new Member();
+
+                member.setmember_id(rs.getInt("member_id"));
+                member.setmember_name(rs.getString("member_name"));
+                member.setmember_mob(rs.getString("member_mob"));
+                member.setmember_gender(rs.getString("member_gender"));
+                member.setstartdate(rs.getString("startdate"));
+                member.setexpdate(rs.getString("expdate"));
+                member.setpay(rs.getString("pay"));
+                member.setpay_mode(rs.getString("pay_mode"));
+                member.setid(rs.getInt("id"));
+                member.setusername(rs.getString("username"));
+
+                list.add(member);
             }
         } catch (Exception e) {
             e.printStackTrace();
         }
         return list;
+       
+}
+     // remove members
+        public boolean removeMember(int member_id, int id) {
+
+        boolean status = false;
+
+        try {
+            Connection con = DBConnection.getConnection();
+
+            PreparedStatement ps = con.prepareStatement(
+                    "DELETE FROM member WHERE member_id=? AND id=?"
+            );
+
+            ps.setInt(1, member_id);
+            ps.setInt(2, id);
+
+            int i = ps.executeUpdate();
+
+            if (i > 0) {
+                status = true;
+            }
+
+            ps.close();
+            con.close();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return status;
+
     }
-    
 }
