@@ -29,11 +29,10 @@ public class MemberListServlet extends HttpServlet {
         MemberDAO dao = new MemberDAO();
         List<Member> list = dao.getMemberByAdminId(id);
 
-        request.setAttribute("member", list);
+        request.setAttribute("memberList", list);
         request.setAttribute("username", username);
 
-        // Forward to JSP (STOP RESPONSE HERE)
-        request.getRequestDispatcher("MemberList.jsp").forward(request, response);
+        request.getRequestDispatcher("AdminDashboard.jsp").forward(request, response);
     }
 
     @Override

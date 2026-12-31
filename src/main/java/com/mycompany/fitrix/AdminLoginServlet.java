@@ -50,15 +50,24 @@ public class AdminLoginServlet extends HttpServlet {
             Admin admin = dao.Login(mobile, password);
 
             if (admin != null) {
-
                 HttpSession session = request.getSession();
                 session.setAttribute("admin", admin);
-                response.sendRedirect("AdminDashboard.jsp");
 
+                response.sendRedirect("MemberListServlet?id=" + admin.getid() + "&username=" + admin.getusername());
             } else {
-
                 response.sendRedirect("AdminLogin.jsp");
             }
+
+//            if (admin != null) {
+//
+//                HttpSession session = request.getSession();
+//                session.setAttribute("admin", admin);
+//                response.sendRedirect("AdminDashboard.jsp");
+//
+//            } else {
+//
+//                response.sendRedirect("AdminLogin.jsp");
+//            }
             // here 
 // working 12/31/2026            
 //              AdminDAO dao = new AdminDAO();

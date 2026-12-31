@@ -4,6 +4,8 @@
     Author     : Asus
 --%>
 
+<%@page import="java.util.List"%>
+<%@page import="com.mycompany.fitrix.Member"%>
 <%@page import="com.mycompany.fitrix.Admin"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%
@@ -15,6 +17,9 @@
     }
 %> 
 
+<%
+    List<Member> memberList = (List<Member>) request.getAttribute("memberList");
+%>
 <!DOCTYPE html>
 <html>
     <head>
@@ -40,13 +45,57 @@
 
 
             </div>
-                <a href="EditAdminProfileServlet?id=<%=admin.getid()%>" class="btn">Update Profile</a><hr>
-                <a href="LogOutAdminProfileServlet?id=<%=admin.getid()%>"  onclick="return confirm('Are you sure you want to LogOut ?')">LogOut</a><hr>
+            <a href="EditAdminProfileServlet?id=<%=admin.getid()%>" class="btn">Update Profile</a><hr>
+            <a href="LogOutAdminProfileServlet?id=<%=admin.getid()%>"  onclick="return confirm('Are you sure you want to LogOut ?')">LogOut</a><hr>
 
-                <a href="AddMember.jsp?id=<%=admin.getid()%>&username=<%=admin.getusername()%>" class="btn">Add Member</a><hr>
+            <a href="AddMember.jsp?id=<%=admin.getid()%>&username=<%=admin.getusername()%>" class="btn">Add Member</a><hr>
 
-                <a href="MemberListServlet?id=<%=admin.getid()%>&username=<%=admin.getusername()%>" class="btn">Member List</a><hr>
+            <h2>Your Members</h2>
 
+            <table border="1" cellpadding="8">
+                <thead>
+                    <tr>
+                        <th>Member ID</th>
+                        <th>Name</th>
+                        <th>Mobile</th>
+                        <th>Gender</th>
+                        <th>Start Date</th>
+                        <th>Expiry Date</th>
+                        <th>Payment</th>
+                        <th>Mode</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% if (memberList == null || memberList.isEmpty()) { %>
+                    <tr><td colspan="9">No Members Found</td></tr>
+                    <% } else {
+                        for (Member m : memberList) {
+                    %>
+
+                    <tr>
+                        <td><%= m.getmember_id()%></td>
+                        <td><%= m.getmember_name()%></td>
+                        <td><%= m.getmember_mob()%></td>
+                        <td><%= m.getmember_gender()%></td>
+                        <td><%= m.getstartdate()%></td>
+                        <td><%= m.getexpdate()%></td>
+                        <td>₹ <%= m.getpay()%></td>
+                        <td><%= m.getpay_mode()%></td>
+
+                        <td>
+                            <a href="RemoveMemberServlet?member_id=<%=m.getmember_id()%>&id=<%=admin.getid()%>"
+                               onclick="return confirm('Remove member permanently?')">Remove</a>
+                            |
+                            <a href="EditMemberDataServlet?member_id=<%=m.getmember_id()%>">Update</a>
+                        </td>
+                    </tr>
+
+                    <% }
+                        }%>
+                </tbody>
+            </table>
 
     </body>
 </html>
