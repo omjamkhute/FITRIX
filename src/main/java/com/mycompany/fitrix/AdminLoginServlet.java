@@ -11,6 +11,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 /**
  *
@@ -39,31 +40,47 @@ public class AdminLoginServlet extends HttpServlet {
             out.println("<title>Servlet AdminLoginServlet</title>");
             out.println("</head>");
             out.println("<body>");
-            
+
             String mobile = request.getParameter("mobile");
             String password = request.getParameter("password");
 
+            // Try to add http session 
+            // Done Working time - 12:52 12/31/2026
             AdminDAO dao = new AdminDAO();
             Admin admin = dao.Login(mobile, password);
 
             if (admin != null) {
 
-                request.setAttribute("admin", admin);
-
-                request.getRequestDispatcher("AdminDashboard.jsp")
-                        .forward(request, response);
-
-                return;
+                HttpSession session = request.getSession();
+                session.setAttribute("admin", admin);
+                response.sendRedirect("AdminDashboard.jsp");
 
             } else {
 
-                request.setAttribute("msg", "Invalid Username or Mobileno");
-
-                request.getRequestDispatcher("error.jsp")
-                        .forward(request, response);
-            
+                response.sendRedirect("AdminLogin.jsp");
             }
-            
+            // here 
+// working 12/31/2026            
+//              AdminDAO dao = new AdminDAO();
+//            Admin admin = dao.Login(mobile, password);
+//
+//            if (admin != null) {
+//
+//                request.setAttribute("admin", admin);
+//
+//                request.getRequestDispatcher("AdminDashboard.jsp")
+//                        .forward(request, response);
+//
+//                return;
+//
+//            } else {
+//
+//                request.setAttribute("msg", "Invalid Username or Mobileno");
+//
+//                request.getRequestDispatcher("error.jsp")
+//                        .forward(request, response);
+//            
+//            }
             out.println("<h1>Servlet AdminLoginServlet at " + request.getContextPath() + "</h1>");
             out.println("</body>");
             out.println("</html>");

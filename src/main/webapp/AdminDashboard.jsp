@@ -6,7 +6,14 @@
 
 <%@page import="com.mycompany.fitrix.Admin"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<% Admin admin = (Admin) request.getAttribute("admin");%> 
+<%
+    Admin admin = (Admin) session.getAttribute("admin");
+
+    if (admin == null) {
+        response.sendRedirect("AdminLogin.jsp");
+        return;
+    }
+%> 
 
 <!DOCTYPE html>
 <html>
@@ -33,16 +40,13 @@
 
 
             </div>
-            <a href="EditAdminProfileServlet?id=<%=admin.getid()%>" class="btn">Update Profile</a>
-            <a href="LogOutAdminProfileServlet?id=<%=admin.getid()%>"  onclick="return confirm('Are you sure you want to LogOut ?')">
-                LogOut</a>
-<!--                
-                <a href="AddMember.jsp?id=<%=admin.getid()%>&username=<%=admin.getusername()%>" class="btn">
-                    Add Member
-                </a>
-                    
-                <a href="MemberDataServlet?id=<%=admin.getid()%>&username=<%=admin.getusername()%>" class="btn">
-                     Members Log
-                </a>      -->
-                </body>
-                </html>
+                <a href="EditAdminProfileServlet?id=<%=admin.getid()%>" class="btn">Update Profile</a><hr>
+                <a href="LogOutAdminProfileServlet?id=<%=admin.getid()%>"  onclick="return confirm('Are you sure you want to LogOut ?')">LogOut</a><hr>
+
+                <a href="AddMember.jsp?id=<%=admin.getid()%>&username=<%=admin.getusername()%>" class="btn">Add Member</a><hr>
+
+                <a href="MemberListServlet?id=<%=admin.getid()%>&username=<%=admin.getusername()%>" class="btn">Member List</a><hr>
+
+
+    </body>
+</html>

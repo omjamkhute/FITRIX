@@ -85,10 +85,11 @@ public class MemberDAO {
             e.printStackTrace();
         }
         return list;
-       
-}
-     // remove members
-        public boolean removeMember(int member_id, int id) {
+
+    }
+    // remove members
+
+    public boolean removeMember(int member_id, int id) {
 
         boolean status = false;
 
@@ -117,5 +118,56 @@ public class MemberDAO {
 
         return status;
 
+    }
+
+    // get member data by id
+    public Member getMemberId(int member_id) {
+        Member member = null;
+        try (Connection con = DBConnection.getConnection(); PreparedStatement ps = con.prepareStatement("SELECT * FROM member  WHERE member_id = ?")) {
+
+            ps.setInt(1, member_id);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                member = new Member();
+                member.setmember_id(rs.getInt("member_id"));
+                member.setmember_name(rs.getString("member_name"));
+                member.setmember_mob(rs.getString("member_mob"));
+                member.setmember_gender(rs.getString("member_gender"));
+                member.setstartdate(rs.getString("startdate"));
+                member.setexpdate(rs.getString("expdate"));
+                member.setpay(rs.getString("pay"));
+                member.setpay_mode(rs.getString("pay_mode"));
+                member.setid(rs.getInt("id"));
+                member.setusername(rs.getString("username"));
+
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return member;
+    }
+
+    // update profile of Member
+    public void updateMember(Member m) {
+        try {
+            Connection con = DBConnection.getConnection();
+            PreparedStatement ps = con.prepareStatement(
+                    "UPDATE member SET member_name=?, member_mob=?, member_gender=?, startdate=?, expdate=?, pay=?, pay_mode=? WHERE member_id=?"
+            );
+
+            ps.setString(1, m.getmember_name());
+            ps.setString(2, m.getmember_mob());
+            ps.setString(3, m.getmember_gender());
+            ps.setString(4, m.getstartdate());
+            ps.setString(5, m.getexpdate());
+            ps.setString(6, m.getpay());
+            ps.setString(7, m.getpay_mode());
+            ps.setInt(8, m.getmember_id());
+
+            ps.executeUpdate();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }
