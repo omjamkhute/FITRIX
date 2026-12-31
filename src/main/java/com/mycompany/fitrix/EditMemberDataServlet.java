@@ -16,8 +16,9 @@ import jakarta.servlet.http.HttpServletResponse;
  *
  * @author Asus
  */
-@WebServlet(name = "MemberDataUpdate", urlPatterns = {"/MemberDataUpdate"})
+@WebServlet(name = "EditMemberDataServlet", urlPatterns = {"/EditMemberDataServlet"})
 public class EditMemberDataServlet extends HttpServlet {
+
 
     /**
      * Processes requests for both HTTP <code>GET</code> and <code>POST</code>
