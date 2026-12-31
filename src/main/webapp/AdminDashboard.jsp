@@ -49,7 +49,13 @@
             <a href="LogOutAdminProfileServlet?id=<%=admin.getid()%>"  onclick="return confirm('Are you sure you want to LogOut ?')">LogOut</a><hr>
 
             <a href="AddMember.jsp?id=<%=admin.getid()%>&username=<%=admin.getusername()%>" class="btn">Add Member</a><hr>
-
+            
+            <form action="SearchMemberServlet" method="get">
+                <input type="hidden" name="id" value="<%=admin.getid()%>">
+                <input type="text" name="keyword" placeholder="Search member by name" required>
+                <button type="submit">Search</button>
+            </form>
+                <hr><hr>
             <h2>Your Members</h2>
 
             <table border="1" cellpadding="8">

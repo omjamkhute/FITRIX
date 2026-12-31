@@ -20,18 +20,10 @@ import java.util.List;
 @WebServlet(name = "UpdateMemberDataServlet", urlPatterns = {"/UpdateMemberDataServlet"})
 public class UpdateMemberDataServlet extends HttpServlet {
 
-    /**
-     * Processes requests for both HTTP <code>GET</code> and <code>POST</code>
-     * methods.
-     *
-     * @param request servlet request
-     * @param response servlet response
-     * @throws ServletException if a servlet-specific error occurs
-     * @throws IOException if an I/O error occurs
-     */
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-       // Read updated values from form
+
+        // Read updated values from form
         Member member = new Member();
 
         member.setmember_id(Integer.parseInt(request.getParameter("member_id")));
@@ -51,11 +43,11 @@ public class UpdateMemberDataServlet extends HttpServlet {
         Member saved = dao.getMemberId(member.getmember_id());
         List<Member> list = dao.getMemberByAdminId(saved.getid());
 
-        // Send updated list to JSP
-        request.setAttribute("member", list);
+        // Send updated list to AdminDashboard.jsp
+        request.setAttribute("memberList", list);
         request.setAttribute("username", saved.getusername());
 
-        request.getRequestDispatcher("MemberList.jsp").forward(request, response);
+        request.getRequestDispatcher("AdminDashboard.jsp").forward(request, response);
     }
 
     @Override

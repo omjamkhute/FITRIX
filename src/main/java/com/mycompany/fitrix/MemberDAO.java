@@ -170,4 +170,43 @@ public class MemberDAO {
             e.printStackTrace();
         }
     }
+    
+    //
+    public List<Member> searchMemberByName(int id, String keyword) {
+    List<Member> list = new ArrayList<>();
+
+    try {
+        Connection con = DBConnection.getConnection();
+        PreparedStatement ps = con.prepareStatement(
+            "SELECT * FROM member WHERE id=? AND member_name LIKE ?"
+        );
+
+        ps.setInt(1, id);
+        ps.setString(2, "%" + keyword + "%");
+
+        ResultSet rs = ps.executeQuery();
+
+        while (rs.next()) {
+            Member member = new Member();
+
+            member.setmember_id(rs.getInt("member_id"));
+            member.setmember_name(rs.getString("member_name"));
+            member.setmember_mob(rs.getString("member_mob"));
+            member.setmember_gender(rs.getString("member_gender"));
+            member.setstartdate(rs.getString("startdate"));
+            member.setexpdate(rs.getString("expdate"));
+            member.setpay(rs.getString("pay"));
+            member.setpay_mode(rs.getString("pay_mode"));
+            member.setid(rs.getInt("id"));
+            member.setusername(rs.getString("username"));
+
+            list.add(member);
+        }
+
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+
+    return list;
+}
 }
